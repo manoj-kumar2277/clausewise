@@ -14,7 +14,7 @@ Upload a contract, get a plain-language summary, red flags and deadlines, and tr
 ![Gemini](https://img.shields.io/badge/AI-Gemini%20API-8E75B2?logo=googlegemini&logoColor=white)
 ![Render](https://img.shields.io/badge/Deployed%20on-Render-46E3B7?logo=render&logoColor=black)
 
-[🚀 Live demo](YOUR-LIVE-LINK) · [✨ Features](#-features) · [⚙️ Setup](#️-run-it-locally) · [🔌 API](#-api)
+[🚀 Live demo](https://clausewise-k1f3.onrender.com/) · [✨ Features](#-features) · [⚙️ Setup](#️-run-it-locally) · [🔌 API](#-api)
 
 </div>
 
