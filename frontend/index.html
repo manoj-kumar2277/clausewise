@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clausewise – know what you signed before it costs you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1A1240;--v:#6C47FF;--v2:#9B6BFF;--coral:#FF5C70;--amber:#F5A524;--mint:#16B88A;--bg:#F6F4FF;--mut:#625E85;--line:#E4E0F7}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.6 'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque','DM Sans',sans-serif;line-height:1.1;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--v2);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:rgba(246,244,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:auto;padding:.8rem 1.2rem;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;gap:.6rem;align-items:center;font:800 1.25rem 'Bricolage Grotesque',sans-serif}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--v),var(--coral));display:grid;place-items:center;color:#fff}
+nav{display:flex;gap:.3rem}
+nav a{padding:.5rem .9rem;border-radius:10px;font-weight:500;color:var(--mut);transition:.2s}
+nav a:hover{background:#fff;color:var(--ink)}
+nav a.act{background:var(--ink);color:#fff}
+#menu{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;font:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:auto;padding:2.2rem 1.2rem 3rem}
+.view{display:none}.view.on{display:block;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border:0;cursor:pointer;font:600 1rem 'DM Sans',sans-serif;padding:.8rem 1.3rem;border-radius:12px;color:#fff;background:linear-gradient(135deg,var(--v),var(--v2));box-shadow:0 8px 20px -8px var(--v);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -10px var(--v)}.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--v)}
+.hero{margin:1rem;border-radius:30px;color:#fff;overflow:hidden;position:relative;background:linear-gradient(140deg,#1A1240 0%,#3B1FA8 58%,#6C47FF 130%)}
+.hero::before{content:"";position:absolute;width:520px;height:520px;right:-140px;top:-160px;background:radial-gradient(circle,rgba(255,92,112,.5),transparent 65%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;padding:4.2rem 2rem;position:relative}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.1rem);font-weight:800}
+.hero p.lead{margin:1.2rem 0 1.8rem;font-size:1.15rem;color:#D8D0FF;max-width:30em}
+.hero .row{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.hero small{display:block;margin-top:1.2rem;color:#BDB2F5}
+.doc{background:#fff;color:var(--ink);border-radius:20px;padding:1.5rem;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);transform:rotate(1.5deg)}
+.doc b{font:800 1.05rem 'Bricolage Grotesque';display:block;margin-bottom:.6rem}
+.doc p{font-size:.93rem;margin:.55rem 0;color:#3D3860}
+mark{background:linear-gradient(var(--h),var(--h)) no-repeat 0 100%/0 100%;color:inherit;animation:hl .6s var(--d) forwards;border-radius:3px}
+@keyframes hl{to{background-size:100% 100%}}
+.chip{display:inline-block;font-size:.78rem;font-weight:600;padding:.15rem .6rem;border-radius:99px;margin-left:.3rem;opacity:0;animation:pop .4s calc(var(--d) + .4s) forwards}
+@keyframes pop{from{transform:scale(.6)}to{opacity:1}}
+.feat{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem}
+.feat h2{font-size:clamp(1.9rem,3.6vw,2.7rem);position:sticky;top:5.5rem;align-self:start}
+.feat h2+p{margin-top:.8rem;color:var(--mut)}
+.item{display:flex;gap:1.1rem;padding:1.3rem 0;border-top:1px solid var(--line)}
+.item i{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--v);background:#fff;border:1px solid var(--line);transition:.25s}
+.item:hover i{background:var(--v);color:#fff;transform:rotate(-6deg)}
+.item h3{font-size:1.2rem;margin-bottom:.2rem}.item p{color:var(--mut)}
+.cta{margin:0 1rem 1rem;border-radius:26px;background:#fff;border:1px solid var(--line);text-align:center;padding:2.6rem 1rem}
+.cta h2{font-size:2rem;margin-bottom:1rem}
+h2.t{font-size:clamp(1.8rem,3.5vw,2.5rem)}.sub{color:var(--mut);margin:.4rem 0 1.5rem;max-width:42em}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.4rem;box-shadow:0 12px 30px -20px rgba(26,18,64,.4)}
+textarea{width:100%;min-height:230px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:1rem;font:.95rem/1.55 'DM Sans',sans-serif;color:var(--ink);background:#FBFAFF}
+textarea:focus{border-color:var(--v);outline:0;box-shadow:0 0 0 4px rgba(108,71,255,.15)}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem;align-items:center}
+.err{margin-top:.8rem;padding:.7rem 1rem;border-radius:10px;background:#FFEDEF;color:#B4233A;font-weight:500}
+.res{display:grid;grid-template-columns:300px 1fr;gap:1.2rem;margin-top:1.5rem;animation:in .5s}
+.score{text-align:center;align-self:start}
+.score h3{margin:1rem 0 .5rem;font-size:1.5rem}.score p{color:var(--mut);font-size:.95rem;margin-bottom:1.2rem;text-align:left}
+.ring{width:150px;height:150px;border-radius:50%;margin:auto;display:grid;place-items:center;position:relative;background:conic-gradient(var(--c) calc(var(--p,0)*1%),#ECE9FA 0)}
+.ring::before{content:"";position:absolute;inset:14px;background:#fff;border-radius:50%}
+.ring span{position:relative;font:800 2.6rem 'Bricolage Grotesque'}
+.panel h3 small{font:600 .8rem 'DM Sans';background:var(--bg);padding:.1rem .6rem;border-radius:99px;margin-left:.4rem;vertical-align:middle}
+.flag{border-left:4px solid var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 9%,#fff),#fff);padding:.9rem 1rem;border-radius:4px 12px 12px 4px;margin-top:.9rem;transition:.2s}
+.flag:hover{transform:translateX(4px)}
+.flag h4{display:inline;font-size:1.05rem}
+.badge{font-size:.72rem;font-weight:700;color:#fff;background:var(--c);padding:.1rem .55rem;border-radius:99px;margin-right:.5rem}
+.flag q{display:block;margin:.4rem 0;font-size:.88rem;color:var(--mut);font-style:italic}.flag p{font-size:.93rem}
+.ob{display:flex;gap:.9rem;align-items:center;padding:.75rem 0;border-top:1px solid var(--line);font-size:.93rem}
+.ob:first-of-type{border-top:0}
+.ob time{flex:none;min-width:92px;font-weight:600}
+.tag{flex:none;font-size:.75rem;font-weight:600;padding:.1rem .6rem;border-radius:99px;background:var(--bg);color:var(--v)}
+.empty{color:var(--mut)}.big{text-align:center;padding:3rem 1rem}.big p{margin:.5rem 0 1.4rem}
+.load{display:flex;gap:1rem;align-items:center;margin-top:1.5rem}
+.spin{width:28px;height:28px;border:4px solid var(--line);border-top-color:var(--v);border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.2rem}
+.stat b{display:block;font:800 2.5rem 'Bricolage Grotesque';color:var(--v)}
+.stat:nth-child(2) b{color:var(--coral)}.stat:nth-child(3) b{color:var(--amber)}
+.bars div{display:flex;align-items:center;gap:.8rem;margin-top:.7rem;font-size:.9rem}
+.bars span{min-width:70px}.bars i{display:block;height:14px;border-radius:99px;background:var(--c);width:var(--w);transition:width .8s}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-top:1px solid var(--line)}
+.crow button{border:0;background:none;color:var(--coral);font:600 .85rem 'DM Sans';cursor:pointer}
+.crow small{color:var(--mut);display:block}
+ins,del{display:block;text-decoration:none;font-size:.9rem;padding:.5rem .7rem;border-radius:8px;margin-top:.5rem}
+ins{background:#EFEAFF}del{background:#FFEDEF;text-decoration:line-through;color:#8A3040}
+.ex li{margin:.6rem 0 0 1.1rem;font-size:.95rem}
+footer{text-align:center;color:var(--mut);font-size:.88rem;padding:1rem 1rem 2.5rem}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:.75rem 1.2rem;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:50}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.err{background:#B4233A}
+@media(max-width:860px){
+.hero .wrap,.feat,.res,.two{grid-template-columns:1fr}
+.hero .wrap{padding:2.6rem 1.3rem}.doc{transform:none}.feat h2{position:static}
+.stats{grid-template-columns:1fr 1fr 1fr;gap:.6rem}.stat b{font-size:1.8rem}
+#menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:.6rem 1.2rem 1rem;border-bottom:1px solid var(--line)}
+nav.open{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}mark{background-size:100% 100%}.chip{opacity:1}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#home"><i data-ic="file"></i>Clausewise</a>
+<button id="menu" aria-label="Open menu">Menu</button>
+<nav id="nav"><a href="#home" data-v="home">Home</a><a href="#analyze" data-v="analyze">Analyze</a><a href="#compare" data-v="compare">Compare</a><a href="#dashboard" data-v="dashboard">Dashboard</a></nav>
+</div></header>
+
+<main>
+<section id="home" class="view">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Know what you signed before it costs you.</h1>
+<p class="lead">Clausewise reads your contract, flags the clauses that can hurt you and reminds you before every deadline.</p>
+<div class="row"><a class="btn" href="#analyze">Analyze a contract</a><button class="btn ghost" id="try">Try the sample</button></div>
+<small>Contract text is sent to the Claude API for analysis.</small>
+</div>
+<div class="doc" aria-hidden="true"><b>Freelance Services Agreement</b>
+<p>The Freelancer shall deliver the first draft by December 15, 2026.</p>
+<p>This agreement <mark style="--h:#FFD1D7;--d:.8s">renews automatically</mark> for 12 months.<span class="chip" style="--d:.8s;background:#FFE0E4;color:#B4233A">High</span></p>
+<p>The Client will pay <mark style="--h:#FFE6B8;--d:1.6s">within 60 days</mark> of receipt.<span class="chip" style="--d:1.6s;background:#FFF0D1;color:#8A5A00">Medium</span></p>
+<p>The Freelancer shall <mark style="--h:#FFD1D7;--d:2.4s">indemnify the Client without limit</mark>.<span class="chip" style="--d:2.4s;background:#FFE0E4;color:#B4233A">High</span></p></div>
+</div></div>
+<div class="wrap feat">
+<div><h2>One place for every contract you sign.</h2><p>Built for freelancers and small teams who read contracts without a lawyer on call.</p></div>
+<div>
+<div class="item"><i data-ic="file"></i><div><h3>Plain-language summary</h3><p>Parties, value and key dates in a few lines you can actually read.</p></div></div>
+<div class="item"><i data-ic="shield"></i><div><h3>Red-flag detection</h3><p>Auto-renewals, late fees, unlimited liability and rights grabs, each quoted from the contract with a reason.</p></div></div>
+<div class="item"><i data-ic="cal"></i><div><h3>Deadlines that reach your calendar</h3><p>Dated obligations are pulled out and exported as an .ics file for Google or Apple Calendar.</p></div></div>
+<div class="item"><i data-ic="scale"></i><div><h3>Version comparison</h3><p>See what changed between drafts and whether the change helps or hurts you.</p></div></div>
+<div class="item"><i data-ic="chart"></i><div><h3>Risk dashboard</h3><p>Renewals, payments due and risk scores across every saved contract.</p></div></div>
+</div></div>
+<div class="cta"><h2>Got a contract waiting for your signature?</h2><a class="btn" href="#analyze">Analyze it now</a></div>
+</section>
+
+<section id="analyze" class="view"><div class="wrap">
+<h2 class="t">Analyze a contract</h2>
+<p class="sub">Paste the contract text or upload a PDF or .txt file.</p>
+<div class="panel">
+<textarea id="txt" placeholder="Paste your contract here…" aria-label="Contract text"></textarea>
+<div class="row">
+<label class="btn ghost" tabindex="0">Upload PDF or .txt<input id="file" type="file" accept=".pdf,.txt,application/pdf,text/plain" hidden></label>
+<button class="btn ghost" id="sample">Load sample</button>
+<button class="btn" id="run">Analyze contract</button>
+</div>
+<p id="err" class="err" role="alert" hidden></p>
+</div>
+<div id="out"></div>
+</div></section>
+
+<section id="compare" class="view"><div class="wrap">
+<h2 class="t">Compare two versions</h2>
+<p class="sub">Paste both drafts. Clausewise shows what changed and how the risk moved.</p>
+<div class="two">
+<div class="panel"><h3>Version 1</h3><textarea id="ca" aria-label="Version 1"></textarea></div>
+<div class="panel"><h3>Version 2</h3><textarea id="cb" aria-label="Version 2"></textarea></div>
+</div>
+<div class="row"><button class="btn ghost" id="csample">Load sample versions</button><button class="btn" id="crun">Compare versions</button></div>
+<p id="cerr" class="err" role="alert" hidden></p>
+<div id="cout"></div>
+</div></section>
+
+<section id="dashboard" class="view"><div class="wrap">
+<h2 class="t">Dashboard</h2>
+<p class="sub">Every saved contract, its risk and what is due next.</p>
+<div id="dbody"></div>
+</div></section>
+</main>
+<footer>Clausewise is an informational tool, not legal advice. Saved results are stored in your own database.</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IC={file:'M6 3h8l4 4v14H6z M14 3v4h4 M9 13h6 M9 17h6',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4',cal:'M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4',scale:'M12 4v16 M7 20h10 M5 8h14 M5 8l-3 7h6z M19 8l-3 7h6z',chart:'M4 20V10 M10 20V4 M16 20v-7 M22 20H2'};
+$$('[data-ic]').forEach(e=>e.innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[e.dataset.ic]}"/></svg>`);
+function toast(m,t){const e=$('#toast');e.textContent=m;e.className='show '+(t||'');clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',2600)}
+const p2=n=>String(n).padStart(2,'0'),days=d=>Math.ceil((new Date(d+'T00:00')-new Date().setHours(0,0,0,0))/864e5);
+const fmt=d=>new Date(d+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+
+/* ---------- Offline fallback engine ----------
+   Used only when the server is unreachable or has no ANTHROPIC_API_KEY. */
+const RULES=[
+{sev:'high',title:'Auto-renewal',re:/automatic(ally)? renew|auto-?renew|renews? automatically/i,why:'The contract keeps running unless you cancel in time. Missing the notice date can lock you in for another term.'},
+{sev:'high',title:'Unlimited liability or indemnity',re:/unlimited liability|without limit|indemnif|hold harmless/i,why:'You could be responsible for losses far larger than the contract is worth.'},
+{sev:'high',title:'You give up ownership of your work',re:/(assign|transfer)[^.]{0,80}(intellectual property|work product)|(intellectual property|work product)[^.]{0,80}assigned|work made for hire/i,why:'The other side owns everything you create, even unused drafts. Ask to keep ownership until you are paid in full.'},
+{sev:'med',title:'Late fees or penalties',re:/late (fee|payment)|penalt(y|ies)|interest (of|at) \d+/i,why:'Penalties can add up quickly. Check they apply to both sides equally.'},
+{sev:'med',title:'One-sided termination',re:/sole discretion|terminate[^.]{0,80}at any time/i,why:'One party can end the deal whenever it likes, possibly without paying for work already done.'},
+{sev:'med',title:'Slow payment terms',re:/within (60|90) days|net ?(60|90)/i,why:'You may wait two to three months for your money. Aim for 15 to 30 days.'},
+{sev:'med',title:'Non-compete or exclusivity',re:/non-?compete|exclusiv/i,why:'This can stop you from working with other clients.'},
+{sev:'low',title:'Binding arbitration',re:/binding arbitration|waive[^.]{0,40}jury/i,why:'Disputes go to a private arbitrator instead of a court, which limits your options.'}];
+const W={high:20,med:10,low:4};
+const sents=t=>t.split(/(?<=[.!?])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>15);
+const DRE=/\b(\d{4}-\d{2}-\d{2}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2},? \d{4})\b/;
+function analyze(t){
+ const S=sents(t),flags=[],obl=[];
+ RULES.forEach(r=>{const q=S.find(s=>r.re.test(s));if(q)flags.push({sev:r.sev,title:r.title,why:r.why,quote:q})});
+ S.forEach(s=>{const m=s.match(DRE);if(!m)return;const d=new Date(/^\d{4}-/.test(m[1])?m[1]+'T00:00':m[1]);if(isNaN(d))return;
+  obl.push({text:s,date:`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,kind:/pay|invoice|fee/i.test(s)?'Payment':/deliver|complete|submit/i.test(s)?'Delivery':'Notice'})});
+ obl.sort((a,b)=>a.date.localeCompare(b.date));
+ const score=Math.min(100,flags.reduce((a,f)=>a+W[f.sev],0)),hi=flags.filter(f=>f.sev==='high').length;
+ const type=/freelance|services/i.test(t)?'services agreement':/lease|rent/i.test(t)?'lease':/employ/i.test(t)?'employment contract':/confidential|nda/i.test(t)?'confidentiality agreement':'contract';
+ const amt=(t.match(/(?:₹|\$|Rs\.?\s?|INR\s?)\s?[\d,]+(?:\.\d+)?/)||[])[0];
+ const summary=`This looks like a ${type}${amt?` worth ${amt}`:''}. We found ${flags.length} red flag${flags.length===1?'':'s'}${hi?`, ${hi} of them high severity`:''} and ${obl.length} dated obligation${obl.length===1?'':'s'}.`;
+ return{score,flags,obl,summary};
+}
+let pdfFile=null;
+async function getAnalysis(t){
+ let r;
+ try{r=await fetch('/api/analyze',pdfFile?{method:'POST',body:(()=>{const f=new FormData();f.append('file',pdfFile);return f})()}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})})}
+ catch{if(pdfFile)throw new Error('Server not reachable. Start it with npm start');toast('Server not reachable, using the offline demo engine');await new Promise(r=>setTimeout(r,900));return analyze(t)}
+ const j=await r.json().catch(()=>({}));
+ if(r.status===503&&!pdfFile){toast('No API key set, using the offline demo engine');return analyze(t)}
+ if(!r.ok)throw new Error(j.error||'Server error '+r.status);
+ if(j.text)$('#txt').value=j.text;
+ return j;
+}
+
+/* ---------- Sample data ---------- */
+const SAMPLE=`FREELANCE SERVICES AGREEMENT
+This agreement is between BrightLeaf Studio (the Client) and Ravi Sharma (the Freelancer) for brand design work valued at ₹90,000.
+The Freelancer shall deliver the first design draft by December 15, 2026.
+The Client will pay each invoice within 60 days of receipt, and the final payment is due January 10, 2027.
+Any late delivery by the Freelancer incurs a late fee of 5% per week.
+This agreement renews automatically for another 12 months unless either party gives written notice by February 28, 2027.
+The Client may terminate this agreement at its sole discretion at any time without payment for unfinished work.
+All work product and intellectual property created under this agreement is assigned to the Client, including unused drafts.
+The Freelancer shall indemnify the Client with unlimited liability for any claim arising from the work.
+Disputes will be settled through binding arbitration, and both parties waive the right to a jury trial.`;
+const SAMPLE_V1=SAMPLE.replace('within 60 days','within 15 days').replace(/This agreement renews[^\n]*/,'This agreement ends on March 31, 2027 and does not renew without a signed extension.').replace(/The Freelancer shall indemnify[^\n]*/,"The Freelancer's liability is limited to the fees paid under this agreement.");
+
+/* ---------- Routing ---------- */
+function route(){
+ const ids=['home','analyze','compare','dashboard'],h=location.hash.slice(1),id=ids.includes(h)?h:'home';
+ $$('.view').forEach(s=>s.classList.toggle('on',s.id===id));
+ $$('nav a').forEach(a=>a.classList.toggle('act',a.dataset.v===id));
+ $('#nav').classList.remove('open');scrollTo(0,0);if(id==='dashboard')dash();
+}
+addEventListener('hashchange',route);route();
+$('#menu').onclick=()=>$('#nav').classList.toggle('open');
+
+/* ---------- Analyze ---------- */
+let cur=null;
+const lvl=s=>s<35?['Low risk','var(--mint)']:s<65?['Moderate risk','var(--amber)']:['High risk','var(--coral)'];
+const SEV={high:['High','var(--coral)'],med:['Medium','var(--amber)'],low:['Low','var(--mint)']};
+function setErr(el,m){el.hidden=!m;el.textContent=m||''}
+async function run(){
+ const t=$('#txt').value.trim();setErr($('#err'),'');
+ if(t.length<150&&!pdfFile){$('#out').innerHTML='';return setErr($('#err'),'Add more text. A contract needs at least a few sentences to analyze.')}
+ $('#run').disabled=true;$('#out').innerHTML='<div class="load"><div class="spin"></div><p>Reading clauses and extracting deadlines…</p></div>';
+ try{const r=await getAnalysis(t);cur={...r,name:(pdfFile?pdfFile.name:t.split('\n')[0]).slice(0,48)};show(r);pdfFile=null}
+ catch(e){$('#out').innerHTML='';setErr($('#err'),e.message)}
+ $('#run').disabled=false;
+}
+function obHTML(list){return list.length?list.map(o=>{const d=days(o.date),c=d<0?'var(--coral)':d<=14?'var(--amber)':'var(--mint)';
+ return`<div class="ob"><time>${fmt(o.date)}</time><span class="tag">${o.kind}</span><span style="flex:1">${esc(o.text)}</span><b style="color:${c};flex:none">${d<0?'Overdue':d===0?'Today':d+' d'}</b></div>`}).join(''):'<p class="empty">No dated obligations were found.</p>'}
+function show(r){
+ const[l,c]=lvl(r.score);
+ $('#out').innerHTML=`<div class="res"><div class="panel score"><div class="ring" id="ring" style="--c:${c}"><span id="num">0</span></div><h3>${l}</h3><p>${esc(r.summary)}</p><button class="btn" id="save">Save to dashboard</button></div>
+ <div><div class="panel"><h3>Red flags <small>${r.flags.length}</small></h3>${r.flags.length?r.flags.map(f=>`<div class="flag" style="--c:${SEV[f.sev][1]}"><span class="badge">${SEV[f.sev][0]}</span><h4>${esc(f.title)}</h4><q>${esc(f.quote)}</q><p>${esc(f.why)}</p></div>`).join(''):'<p class="empty">No red flags matched. Still read the full contract once.</p>'}</div>
+ <div class="panel" style="margin-top:1.2rem"><h3>Deadlines and obligations <small>${r.obl.length}</small></h3>${obHTML(r.obl)}</div></div></div>`;
+ let t0;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/900),v=Math.round(r.score*(1-Math.pow(1-k,3)));$('#num').textContent=v;$('#ring').style.setProperty('--p',v);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+ $('#save').onclick=async e=>{const b=e.target;b.disabled=true;try{const r=await fetch('/api/contracts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:cur.name||'Untitled contract',score:cur.score,flags:cur.flags,obl:cur.obl})});if(!r.ok)throw 0;b.textContent='Saved';toast('Saved to dashboard')}catch{b.disabled=false;toast('Could not save. Is the server running?','err')}};
+}
+$('#run').onclick=run;
+$('#sample').onclick=()=>{pdfFile=null;$('#txt').value=SAMPLE;setErr($('#err'),'');toast('Sample contract loaded')};
+$('#try').onclick=()=>{location.hash='analyze';pdfFile=null;$('#txt').value=SAMPLE;run()};
+$('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;setErr($('#err'),'');
+ if(/\.pdf$/i.test(f.name)){pdfFile=f;$('#txt').value='';$('#txt').placeholder='PDF selected: '+f.name+'. Click Analyze contract.';return toast('PDF ready')}
+ if(!/\.txt$/i.test(f.name))return setErr($('#err'),'Upload a PDF or .txt file.');
+ pdfFile=null;const r=new FileReader();r.onload=()=>{$('#txt').value=r.result;toast('File loaded')};r.onerror=()=>setErr($('#err'),'The file could not be read. Try pasting the text instead.');r.readAsText(f)};
+$('#txt').oninput=()=>{pdfFile=null};
+
+/* ---------- Compare ---------- */
+$('#csample').onclick=()=>{$('#ca').value=SAMPLE_V1;$('#cb').value=SAMPLE;setErr($('#cerr'),'')};
+$('#crun').onclick=()=>{
+ const a=$('#ca').value.trim(),b=$('#cb').value.trim();setErr($('#cerr'),'');
+ if(a.length<80||b.length<80){$('#cout').innerHTML='';return setErr($('#cerr'),'Paste both versions first. Each needs at least a few sentences.')}
+ const n=s=>s.toLowerCase().replace(/\s+/g,' '),SA=sents(a),SB=sents(b),A=new Set(SA.map(n)),B=new Set(SB.map(n));
+ const rem=SA.filter(s=>!B.has(n(s))),add=SB.filter(s=>!A.has(n(s))),ra=analyze(a),rb=analyze(b),d=rb.score-ra.score;
+ const why=[];add.forEach(s=>{const r=RULES.find(r=>r.re.test(s));if(r)why.push(`<b>Added: ${r.title}.</b> ${r.why}`)});
+ rem.forEach(s=>{const r=RULES.find(r=>r.re.test(s));if(r)why.push(`<b>Removed: ${r.title}.</b> This lowers your risk.`)});
+ $('#cout').innerHTML=`<div class="panel" style="margin-top:1.5rem"><h3>Risk moved from ${ra.score} to ${rb.score} ${d>0?'(higher, worse for you)':d<0?'(lower, better for you)':'(no change)'}</h3></div>
+ <div class="two" style="margin-top:1.2rem"><div class="panel"><h3>Removed in version 2 <small>${rem.length}</small></h3>${rem.map(s=>`<del>${esc(s)}</del>`).join('')||'<p class="empty">Nothing removed.</p>'}</div>
+ <div class="panel"><h3>Added in version 2 <small>${add.length}</small></h3>${add.map(s=>`<ins>${esc(s)}</ins>`).join('')||'<p class="empty">Nothing added.</p>'}</div></div>
+ <div class="panel" style="margin-top:1.2rem"><h3>What the changes mean</h3><ul class="ex">${why.map(w=>`<li>${w}</li>`).join('')||'<li>Wording changed, but no known risk patterns were affected.</li>'}</ul></div>`;
+};
+
+/* ---------- Dashboard ---------- */
+async function dash(){
+ const el=$('#dbody');let L;
+ try{const r=await fetch('/api/contracts');if(!r.ok)throw 0;L=await r.json()}catch{el.innerHTML='<div class="panel big"><h3>Could not load contracts</h3><p class="empty">Check that the server is running and that your Supabase keys in .env are correct, then refresh.</p></div>';return}
+ if(!L.length){el.innerHTML='<div class="panel big"><h3>No contracts yet</h3><p class="empty">Analyze a contract and save it to track risk and deadlines here.</p><a class="btn" href="#analyze">Analyze a contract</a></div>';return}
+ const ob=L.flatMap(c=>c.obl.map(o=>({...o,c:c.name}))).sort((a,b)=>a.date.localeCompare(b.date)),dist=[0,0,0];
+ L.forEach(c=>dist[c.score<35?0:c.score<65?1:2]++);
+ const soon=ob.filter(o=>{const d=days(o.date);return d>=0&&d<=30}).length,mx=Math.max(...dist);
+ el.innerHTML=`<div class="stats"><div class="panel stat"><b>${L.length}</b>Contracts</div><div class="panel stat"><b>${dist[2]}</b>High risk</div><div class="panel stat"><b>${soon}</b>Due in 30 days</div></div>
+ <div class="two"><div><div class="panel"><h3>Risk distribution</h3><div class="bars">${['Low','Moderate','High'].map((n,i)=>`<div><span>${n}</span><i style="--c:${['var(--mint)','var(--amber)','var(--coral)'][i]};--w:${Math.max(dist[i]/mx*100,dist[i]?8:0)}%"></i><b>${dist[i]}</b></div>`).join('')}</div></div>
+ <div class="panel" style="margin-top:1.2rem"><h3>Contracts</h3>${L.map(c=>`<div class="crow"><div>${esc(c.name)}<small>Risk ${c.score} · ${c.flags.length} flags · ${c.obl.length} deadlines</small></div><button data-del="${c.id}" aria-label="Delete ${esc(c.name)}">Delete</button></div>`).join('')}</div></div>
+ <div class="panel"><h3>Upcoming deadlines</h3>${obHTML(ob)}<div class="row"><button class="btn" id="ics" ${ob.length?'':'disabled'}>Export to calendar (.ics)</button></div></div></div>`;
+ requestAnimationFrame(()=>$$('.bars i').forEach(i=>i.style.width=i.style.getPropertyValue('--w')));
+ $('#ics').onclick=()=>{const s=d=>d.replace(/-/g,''),st=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const X=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Clausewise//EN'];
+  ob.forEach((o,i)=>X.push('BEGIN:VEVENT',`UID:cw${i}-${o.date}@clausewise`,'DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+s(o.date),'SUMMARY:'+(o.kind+': '+o.text).replace(/[,;\n]/g,' ').slice(0,90),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Contract deadline','TRIGGER:-P7D','END:VALARM','END:VEVENT'));
+  X.push('END:VCALENDAR');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([X.join('\r\n')],{type:'text/calendar'}));a.download='contract-deadlines.ics';a.click();toast('Calendar file downloaded')};
+}
+document.addEventListener('click',async e=>{const d=e.target.closest('[data-del]');if(!d)return;try{const r=await fetch('/api/contracts/'+encodeURIComponent(d.dataset.del),{method:'DELETE'});if(!r.ok)throw 0;toast('Contract deleted');dash()}catch{toast('Could not delete the contract','err')}});
+</script>
+</body>
+</html>
